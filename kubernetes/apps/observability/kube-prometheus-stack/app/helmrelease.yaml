@@ -114,6 +114,8 @@ spec:
               minBackoff: 1s
               maxBackoff: 30s
         resources:
+          requests:
+            memory: 1536Mi
           limits:
             memory: 3000Mi
         storageSpec:
