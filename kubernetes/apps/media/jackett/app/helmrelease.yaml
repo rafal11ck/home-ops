@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/jackett
-              tag: 0.24.2813@sha256:d7f7174c6efa08de5b66d9a75de56df276f86a7c2c3f019c2322f9c02b3068f0
+              tag: 0.25.97@sha256:01dedfaf8daa8aa7323add20e785ca1962e93c26ff6e090496944667bbb35fa9
             env:
               TZ: ${SECRET_TIMEZONE}
               PUID: 1000
