@@ -48,21 +48,6 @@ spec:
           sectionName: https-subdomains
     gitea:
       additionalConfigFromEnvs:
-        - name: FORGEJO__DATABASE__HOST
-          valueFrom:
-            secretKeyRef:
-              name: forgejo-database-app
-              key: host
-        - name: FORGEJO__DATABASE__NAME
-          valueFrom:
-            secretKeyRef:
-              name: forgejo-database-app
-              key: dbname
-        - name: FORGEJO__DATABASE__USER
-          valueFrom:
-            secretKeyRef:
-              name: forgejo-database-app
-              key: user
         - name: FORGEJO__DATABASE__PASSWD
           valueFrom:
             secretKeyRef:
@@ -74,5 +59,8 @@ spec:
           DISABLE_SSH: true
         database:
           DB_TYPE: postgres
+          HOST: forgejo-database-rw:5432
+          NAME: forgejo
+          USER: forgejo
         service:
           DISABLE_REGISTRATION: true
