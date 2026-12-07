@@ -8,7 +8,6 @@ components:
 resources:
   - ./echo-server/ks.yaml
   - ./filebrowser/ks.yaml
-  - ./forgejo/ks.yaml
   - ./homepage/ks.yaml
   - ./memos/ks.yaml
   - ./nextcloud/ks.yaml
