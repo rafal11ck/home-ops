@@ -47,6 +47,8 @@ spec:
           namespace: envoy-gateway-system
           sectionName: https-subdomains
     gitea:
+      admin:
+        passwordMode: initialOnlyNoReset
       additionalConfigFromEnvs:
         - name: FORGEJO__DATABASE__PASSWD
           valueFrom:
@@ -55,7 +57,6 @@ spec:
               key: password
       config:
         server:
-          ROOT_URL: 'https://git.${SECRET_DOMAIN}'
           DISABLE_SSH: true
         database:
           DB_TYPE: postgres
