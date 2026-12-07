@@ -1,0 +1,9 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: forgejo-database-backup
+spec:
+  schedule: '@weekly'
+  cluster:
+    name: forgejo-database
+  immediate: true
