@@ -1,0 +1,26 @@
+---
+apiVersion: keycloak.hostzero.com/v1beta1
+kind: KeycloakClient
+metadata:
+  name: forgejo
+spec:
+  clusterRealmRef:
+    name: home-ops
+  clientId: forgejo
+  clientSecretRef:
+    name: forgejo-oidc
+    clientIdKey: key
+    clientSecretKey: secret
+    create: false
+  definition:
+    name: Forgejo
+    enabled: true
+    protocol: openid-connect
+    publicClient: false
+    standardFlowEnabled: true
+    directAccessGrantsEnabled: false
+    rootUrl: https://git.${SECRET_DOMAIN}
+    redirectUris:
+      - https://git.${SECRET_DOMAIN}/user/oauth2/keycloak/callback
+    webOrigins:
+      - https://git.${SECRET_DOMAIN}

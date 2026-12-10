@@ -49,6 +49,11 @@ spec:
     gitea:
       admin:
         passwordMode: initialOnlyNoReset
+      oauth:
+        - name: keycloak
+          provider: openidConnect
+          existingSecret: forgejo-oidc
+          autoDiscoverUrl: https://auth.${SECRET_DOMAIN}/realms/home-ops/.well-known/openid-configuration
       additionalConfigFromEnvs:
         - name: FORGEJO__DATABASE__PASSWD
           valueFrom:
@@ -64,4 +69,6 @@ spec:
           NAME: forgejo
           USER: forgejo
         service:
-          DISABLE_REGISTRATION: true
+          ALLOW_ONLY_EXTERNAL_REGISTRATION: true
+        oauth2_client:
+          ENABLE_AUTO_REGISTRATION: true
