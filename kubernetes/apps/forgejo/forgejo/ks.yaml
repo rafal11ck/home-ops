@@ -20,8 +20,6 @@ spec:
   timeout: 5m
   dependsOn:
     - name: forgejo-db
-    - name: keycloak-config
-      namespace: keycloak
     - name: envoy-gateway-app
       namespace: envoy-gateway-system
 ---
