@@ -1,0 +1,12 @@
+---
+apiVersion: keycloak.hostzero.com/v1beta1
+kind: KeycloakInstance
+metadata:
+  name: keycloak
+spec:
+  baseUrl: http://keycloak-instance-service.keycloak.svc.cluster.local:8080
+  realm: master
+  auth:
+    passwordGrant:
+      secretRef:
+        name: keycloak-instance-initial-admin

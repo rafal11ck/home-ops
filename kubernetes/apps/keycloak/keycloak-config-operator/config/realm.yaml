@@ -1,0 +1,14 @@
+---
+apiVersion: keycloak.hostzero.com/v1beta1
+kind: ClusterKeycloakRealm
+metadata:
+  name: home-ops
+  annotations:
+    keycloak.hostzero.com/preserve-resource: 'true'
+spec:
+  instanceRef:
+    name: keycloak
+    namespace: keycloak
+  realmName: home-ops
+  definition:
+    enabled: true
