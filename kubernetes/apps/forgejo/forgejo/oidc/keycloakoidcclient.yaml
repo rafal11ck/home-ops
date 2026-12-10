@@ -20,4 +20,4 @@ spec:
       method: client-secret
       secretRef:
         name: forgejo-oidc
-        key: client-secret
+        key: secret
