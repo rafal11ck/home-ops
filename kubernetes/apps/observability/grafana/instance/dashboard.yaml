@@ -171,7 +171,7 @@ spec:
   grafanaCom:
     # renovate: depName="CloudNativePG"
     id: 20417
-    revision: 4
+    revision: 5
 ---
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDashboard
