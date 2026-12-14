@@ -7,15 +7,11 @@ spec:
   keycloakCRName: keycloak-instance
   realm: home-ops
   client:
-    displayName: Forgejo
     enabled: true
-    appUrl: https://git.${SECRET_DOMAIN}
     loginFlows:
       - STANDARD
     redirectUris:
       - https://git.${SECRET_DOMAIN}/user/oauth2/keycloak/callback
-    webOrigins:
-      - https://git.${SECRET_DOMAIN}
     auth:
       method: client-secret
       secretRef:

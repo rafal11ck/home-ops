@@ -34,7 +34,6 @@ spec:
     persistence:
       claimName: forgejo
       storageClass: ceph-block
-      size: 10Gi
     httpRoute:
       enabled: true
       hostnames:
