@@ -3,6 +3,7 @@ apiVersion: k8s.keycloak.org/v2alpha1
 kind: KeycloakOIDCClient
 metadata:
   name: forgejo
+  namespace: keycloak
 spec:
   keycloakCRName: keycloak-instance
   realm: home-ops
