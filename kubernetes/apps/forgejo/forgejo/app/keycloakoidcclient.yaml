@@ -1,0 +1,20 @@
+---
+apiVersion: k8s.keycloak.org/v2alpha1
+kind: KeycloakOIDCClient
+metadata:
+  name: forgejo
+  namespace: keycloak
+spec:
+  keycloakCRName: keycloak-instance
+  realm: home-ops
+  client:
+    enabled: true
+    loginFlows:
+      - STANDARD
+    redirectUris:
+      - https://git.${SECRET_DOMAIN}/user/oauth2/keycloak/callback
+    auth:
+      method: client-secret
+      secretRef:
+        name: forgejo-oidc
+        key: secret

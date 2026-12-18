@@ -4,6 +4,9 @@ metadata:
   name: keycloak-instance
 spec:
   instances: 2
+  features:
+    enabled:
+      - client-admin-api:v2
   db:
     vendor: postgres
     host: keycloak-database-rw
