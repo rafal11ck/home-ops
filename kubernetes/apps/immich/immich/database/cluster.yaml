@@ -22,10 +22,11 @@ spec:
       postInitSQL:
         - ALTER USER immich WITH SUPERUSER;
         - CREATE EXTENSION IF NOT EXISTS vchord CASCADE
-  backup:
-    volumeSnapshot:
-      className: ceph-block
-      snapshotOwnerReference: backup
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: immich-cnpg-bucket
   postgresql:
     shared_preload_libraries:
       - 'vchord.so'
