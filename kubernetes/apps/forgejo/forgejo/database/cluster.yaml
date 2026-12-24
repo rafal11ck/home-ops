@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/postgresql.cnpg.io/cluster_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: &name forgejo-database
+spec:
+  description: 'forgejo database'
+  instances: 1
+  enablePDB: false
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.6
+  storage:
+    size: 5Gi
+    storageClass: ceph-block
+  monitoring:
+    enablePodMonitor: true
+  bootstrap:
+    initdb:
+      database: forgejo
+  backup:
+    retentionPolicy: 1m
+    barmanObjectStore:
+      endpointURL: http://rook-ceph-rgw-ceph-objectstore.rook-ceph.svc:80
+      destinationPath: s3://forgejo-cnpg-bucket/
+      s3Credentials:
+        accessKeyId:
+          name: forgejo-cnpg-bucket
+          key: AWS_ACCESS_KEY_ID
+        secretAccessKey:
+          name: forgejo-cnpg-bucket
+          key: AWS_SECRET_ACCESS_KEY
+      wal:
+        compression: gzip
