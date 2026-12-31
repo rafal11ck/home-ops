@@ -44,4 +44,6 @@ spec:
   dependsOn:
     - name: cloudnative-pg
       namespace: database
+    - name: plugin-barman-cloud
+      namespace: database
   path: ./kubernetes/apps/forgejo/forgejo/database
