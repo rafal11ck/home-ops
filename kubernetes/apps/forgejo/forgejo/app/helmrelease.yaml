@@ -64,6 +64,7 @@ spec:
       config:
         server:
           DISABLE_SSH: true
+          LFS_START_SERVER: true
         database:
           DB_TYPE: postgres
           HOST: forgejo-database-rw:5432
