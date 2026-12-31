@@ -81,6 +81,14 @@
         name: Memos
         namespace: default
 
+    - Forgejo:
+        app: forgejo
+        description: Self-hosted Git service
+        href: https://git.${SECRET_DOMAIN}
+        icon: forgejo
+        name: Forgejo
+        namespace: forgejo
+
 - Services:
     - qbittorrent:
         app: qbittorrent
