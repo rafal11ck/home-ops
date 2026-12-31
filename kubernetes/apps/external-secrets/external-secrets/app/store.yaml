@@ -57,3 +57,23 @@ spec:
         serviceAccount:
           name: external-secrets
           namespace: external-secrets
+---
+apiVersion: external-secrets.io/v1
+kind: ClusterSecretStore
+metadata:
+  name: cluster-store-forgejo-ns
+spec:
+  provider:
+    kubernetes:
+      remoteNamespace: forgejo
+      server:
+        url: 'https://kubernetes.default.svc.cluster.local'
+        caProvider:
+          type: ConfigMap
+          name: kube-root-ca.crt
+          key: ca.crt
+          namespace: default
+      auth:
+        serviceAccount:
+          name: external-secrets
+          namespace: external-secrets
