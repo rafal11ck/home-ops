@@ -42,3 +42,6 @@ spec:
     namespace: flux-system
   targetNamespace: *namespace
   timeout: 5m
+  dependsOn:
+    - name: plugin-barman-cloud
+      namespace: database
